@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UCampus — Menu</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .menu-container {
+      padding: 2rem 1rem;
+      min-height: calc(100vh - 4rem);
+      background: var(--muted);
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .menu-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--foreground);
+      margin-bottom: 0.5rem;
+    }
+    .menu-subtitle {
+      color: var(--muted-foreground);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    @media (min-width: 640px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .menu-item {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .menu-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-medium);
+    }
+    .menu-item-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .menu-item-content {
+      padding: 1.5rem;
+    }
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    .menu-item-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    .menu-item-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .menu-item-description {
+      color: var(--muted-foreground);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .add-to-cart {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .quantity-control {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .quantity-control.active {
+      display: flex;
+    }
+    .quantity-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .quantity-btn:hover {
+      background: var(--muted);
+    }
+    .quantity {
+      font-weight: 600;
+      min-width: 32px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <a href="index.html" class="header-logo"><span class="logo-text">UCampus</span></a>
+
+        <!-- Desktop nav -->
+        <nav class="nav-desktop">
+          <a class="nav-link" href="index.html#restaurants">Restaurants</a>
+          <a class="nav-link" href="menu.html">Menu</a>
+          <a class="nav-link" href="#track">Track Order</a>
+          <a class="nav-link" href="#help">Help</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="header-actions">
+          <button class="icon-btn cart-btn" aria-label="Cart" onclick="viewCart()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path>
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path>
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+          <a href="login.html" class="btn btn-primary signin-btn">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu -->
+  <main>
+    <div class="menu-container">
+      <div class="menu-header">
+        <h1 class="menu-title">Our Menu</h1>
+        <p class="menu-subtitle">Explore our delicious selection of campus favorites</p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- Butter Chicken -->
+        <div class="menu-item">
+          <img src="assets/images/butter-chicken.jpg" alt="Butter Chicken" class="menu-item-image">
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3 class="menu-item-title">Butter Chicken</h3>
+              <span class="menu-item-price">₹299</span>
+            </div>
+            <p class="menu-item-description">Tender chicken in rich, creamy tomato sauce. Served with naan bread.</p>
+            <button class="btn btn-primary add-to-cart" onclick="addToCart(1)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M20 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Veg Biryani -->
+        <div class="menu-item">
+          <img src="assets/images/biryani.jpg" alt="Veg Biryani" class="menu-item-image">
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3 class="menu-item-title">Veg Biryani</h3>
+              <span class="menu-item-price">₹249</span>
+            </div>
+            <p class="menu-item-description">Aromatic basmati rice with mixed vegetables and special spices.</p>
+            <button class="btn btn-primary add-to-cart" onclick="addToCart(2)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M20 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Masala Dosa -->
+        <div class="menu-item">
+          <img src="assets/images/dosa.jpg" alt="Masala Dosa" class="menu-item-image">
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3 class="menu-item-title">Masala Dosa</h3>
+              <span class="menu-item-price">₹199</span>
+            </div>
+            <p class="menu-item-description">Crispy rice crepe filled with spiced potatoes. Served with sambar and chutney.</p>
+            <button class="btn btn-primary add-to-cart" onclick="addToCart(3)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M20 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Paneer Tikka -->
+        <div class="menu-item">
+          <img src="assets/images/paneer-tikka.jpg" alt="Paneer Tikka" class="menu-item-image">
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3 class="menu-item-title">Paneer Tikka</h3>
+              <span class="menu-item-price">₹279</span>
+            </div>
+            <p class="menu-item-description">Grilled cottage cheese marinated in spices. Served with mint chutney.</p>
+            <button class="btn btn-primary add-to-cart" onclick="addToCart(4)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M20 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Chowmein -->
+        <div class="menu-item">
+          <img src="assets/images/chowmein.jpg" alt="Chowmein" class="menu-item-image">
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3 class="menu-item-title">Veg Chowmein</h3>
+              <span class="menu-item-price">₹179</span>
+            </div>
+            <p class="menu-item-description">Stir-fried noodles with fresh vegetables and special sauce.</p>
+            <button class="btn btn-primary add-to-cart" onclick="addToCart(5)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M20 20a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || {};
+    updateCartCount();
+
+    function addToCart(itemId) {
+      if (!cart[itemId]) {
+        cart[itemId] = 1;
+      } else {
+        cart[itemId]++;
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      document.getElementById('cartCount').textContent = count;
+    }
+
+    function viewCart() {
+      // You can implement cart view functionality here
+      console.log('Current cart:', cart);
+    }
+  </script>
+</body>
+</html>

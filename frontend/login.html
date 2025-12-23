@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zomato — Sign In</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background: linear-gradient(135deg, rgba(24,95,53,.80), rgba(15,90,60,.60));
+    }
+    .login-card {
+      background: var(--card);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-medium);
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .login-header .logo-text {
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-bottom: 0.5rem;
+    }
+    .login-subtitle {
+      color: var(--muted-foreground);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--foreground);
+    }
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .forgot-password {
+      display: block;
+      text-align: right;
+      font-size: 0.875rem;
+      color: var(--primary);
+      text-decoration: none;
+      margin-top: -0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+    .login-btn {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    .login-footer {
+      text-align: center;
+      color: var(--muted-foreground);
+    }
+    .login-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .login-footer a:hover {
+      text-decoration: underline;
+    }
+    .remember-me {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    .remember-me input[type="checkbox"] {
+      margin-right: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <a href="index.html" class="header-logo"><span class="logo-text">UCampus</span></a>
+
+        <!-- Desktop nav -->
+        <nav class="nav-desktop">
+          <a class="nav-link" href="index.html#restaurants">Restaurants</a>
+          <a class="nav-link" href="menu.html">Menu</a>
+          <a class="nav-link" href="index.html#track">Track Order</a>
+          <a class="nav-link" href="index.html#help">Help</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="header-actions">
+          <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Form -->
+  <main>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <span class="logo-text">UCampus</span>
+          <h1 class="login-title">Welcome Back</h1>
+          <p class="login-subtitle">Sign in to continue ordering</p>
+        </div>
+        
+        <form id="loginForm">
+          <div id="errorMessage" style="display: none; color: red; margin-bottom: 1rem;"></div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" name="email" class="form-input" required placeholder="Enter your email">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-input" required placeholder="Enter your password">
+          </div>
+
+          <a href="#" class="forgot-password">Forgot password?</a>
+          
+          <div class="remember-me">
+            <input type="checkbox" id="remember" name="remember">
+            <label for="remember">Remember me</label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary login-btn">Sign In</button>
+          
+          <div class="login-footer">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();
+      
+      const formData = {
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        remember: document.getElementById('remember').checked
+      };
+
+      // Here you can add the API call to your backend
+      console.log('Form submitted:', formData);
+      
+      // Example API call (uncomment and modify as needed):
+      /*
+      fetch('http://localhost:8081/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        console.log('Success:', data);
+        // Store the token if provided
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+        }
+        // Redirect to dashboard or home page
+        window.location.href = 'index.html';
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+        alert('Login failed. Please check your credentials and try again.');
+      });
+      */
+    }
+  </script>
+</body>
+</html>

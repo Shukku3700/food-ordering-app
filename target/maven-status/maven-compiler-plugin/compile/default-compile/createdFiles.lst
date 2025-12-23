@@ -1,0 +1,11 @@
+com\foodordering\service\FoodItemService.class
+com\foodordering\model\User.class
+com\foodordering\model\FoodItem.class
+com\foodordering\repository\UserRepository.class
+com\foodordering\controller\UserController.class
+com\foodordering\config\SecurityConfig.class
+com\foodordering\FoodOrderingApplication.class
+com\foodordering\service\UserService.class
+com\foodordering\controller\FoodItemController.class
+com\foodordering\controller\HomeController.class
+com\foodordering\repository\FoodItemRepository.class

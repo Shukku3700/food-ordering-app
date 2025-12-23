@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UCampus — Campus Food Delivery</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <a href="#" class="header-logo"><span class="logo-text">UCampus</span></a>
+
+        <!-- Desktop nav -->
+        <nav class="nav-desktop">
+          <a class="nav-link" href="#restaurants">Restaurants</a>
+          <a class="nav-link" href="menu.html">Menu</a>
+          <a class="nav-link" href="#track">Track Order</a>
+          <a class="nav-link" href="#help">Help</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="header-actions">
+          <button class="icon-btn cart-btn" aria-label="Cart">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path>
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path>
+            </svg>
+            <span class="cart-badge">2</span>
+          </button>
+          <button class="icon-btn user-btn" aria-label="Account">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <a href="login.html" class="btn btn-primary signin-btn">Sign In</a>
+          <a href="signup.html" class="btn btn-outline">Sign Up</a>
+
+          <!-- Mobile hamburger -->
+          <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile dropdown -->
+        <nav id="mobileMenu" class="header-buttons" role="menu">
+          <a class="nav-link" href="#restaurants" role="menuitem">Restaurants</a>
+          <a class="nav-link" href="menu.html" role="menuitem">Menu</a>
+          <a class="nav-link" href="#track" role="menuitem">Track Order</a>
+          <a class="nav-link" href="#help" role="menuitem">Help</a>
+          <a href="login.html" class="btn btn-primary" role="menuitem">Sign In</a>
+          <a href="signup.html" class="btn btn-outline" role="menuitem">Sign Up</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-background"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            Delicious Food
+            <span class="hero-title-gradient">Delivered Fast</span>
+          </h1>
+          <p class="hero-description">
+            Your favorite campus meals delivered right to your dorm. Fresh, fast, and always delicious.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-hero btn-order-now">
+              Order Now
+              <svg class="icon arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+            <a class="btn btn-outline nav-link" href="#menu">View Menu</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12,6 12,12 16,14"></polyline>
+              </svg>
+              <div class="stat-content">
+                <div class="stat-number">15 min</div>
+                <div class="stat-label">Average Delivery</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+              </svg>
+              <div class="stat-content">
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">Customer Rating</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon-number">50+</div>
+              <div class="stat-content">
+                <div class="stat-number">Restaurants</div>
+                <div class="stat-label">On Campus</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories (target section) -->
+    <section class="categories" id="menu">
+      <div class="container">
+        <div class="section-header sticky-trigger">
+          <h2 class="section-title">Popular Categories</h2>
+          <p class="section-description">
+            Discover your favorite cuisines from the best restaurants on campus
+          </p>
+        </div>
+
+        <div class="categories-grid">
+          <article class="category-card" data-delay="0">
+            <div class="category-image">
+              <img src="assets/images/pizza.jpg" alt="Pizza" class="category-img" />
+              <div class="category-overlay"></div>
+              <div class="category-count">12+ restaurants</div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-name">Pizza</h3>
+              <p class="category-description">Fresh pizzas with premium toppings</p>
+            </div>
+          </article>
+
+          <article class="category-card" data-delay="100">
+            <div class="category-image">
+              <img src="assets/images/burger.jpg" alt="Burgers" class="category-img" />
+              <div class="category-overlay"></div>
+              <div class="category-count">18+ restaurants</div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-name">Burgers</h3>
+              <p class="category-description">Juicy burgers and crispy fries</p>
+            </div>
+          </article>
+
+          <article class="category-card" data-delay="200">
+            <div class="category-image">
+              <img src="assets/images/salad.jpg" alt="Healthy" class="category-img" />
+              <div class="category-overlay"></div>
+              <div class="category-count">8+ restaurants</div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-name">Healthy</h3>
+              <p class="category-description">Fresh salads and healthy bowls</p>
+            </div>
+          </article>
+
+          <article class="category-card" data-delay="300">
+            <div class="category-image">
+              <img src="assets/images/asian.jpg" alt="Asian" class="category-img" />
+              <div class="category-overlay"></div>
+              <div class="category-count">15+ restaurants</div>
+            </div>
+            <div class="category-content">
+              <h3 class="category-name">Asian</h3>
+              <p class="category-description">Authentic Asian cuisine</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works" id="how">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">How UCampus Works</h2>
+          <p class="section-description">Getting your favorite campus food has never been easier</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card" data-delay="0">
+            <div class="step-number">01</div>
+            <div class="step-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Browse Restaurants</h3>
+            <p class="step-description">Explore 50+ restaurants and food trucks across campus</p>
+          </div>
+
+          <div class="step-card" data-delay="200">
+            <div class="step-number">02</div>
+            <div class="step-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path>
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Place Your Order</h3>
+            <p class="step-description">Add your favorite items to cart and customize as needed</p>
+          </div>
+
+          <div class="step-card" data-delay="400">
+            <div class="step-number">03</div>
+            <div class="step-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m1 14 4-4 4 4"></path>
+                <path d="M9 10V2"></path>
+                <circle cx="20" cy="16" r="4"></circle>
+                <path d="m18 18 2-2"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Fast Delivery</h3>
+            <p class="step-description">Get your food delivered fresh in 15 minutes or less</p>
+          </div>
+
+          <div class="step-card" data-delay="600">
+            <div class="step-number">04</div>
+            <div class="step-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+              </svg>
+            </div>
+            <h3 class="step-title">Enjoy & Rate</h3>
+            <p class="step-description">Enjoy your meal and rate your experience</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials anchor area used as “Restaurants” section target -->
+    <section class="testimonials" id="restaurants">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">What Students Say</h2>
+          <p class="section-description">Join thousands of satisfied students who love UCampus</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card" data-delay="0">
+            <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 9V7a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2"></path>
+              <path d="M15 15V13a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2"></path>
+            </svg>
+            <p class="testimonial-text">
+              "UCampus has been a lifesaver during my finals week. Quick delivery and amazing food quality!"
+            </p>
+            <div class="rating" aria-label="5 star rating">★★★★★</div>
+            <div class="testimonial-author">
+              <div class="author-avatar">SC</div>
+              <div class="author-info">
+                <div class="author-name">Sarah Chen</div>
+                <div class="author-role">Computer Science Student</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" data-delay="150">
+            <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 9V7a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2"></path>
+              <path d="M15 15V13a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2"></path>
+            </svg>
+            <p class="testimonial-text">
+              "The variety of restaurants is incredible. I can get anything I crave without leaving campus."
+            </p>
+            <div class="rating" aria-label="5 star rating">★★★★★</div>
+            <div class="testimonial-author">
+              <div class="author-avatar">MR</div>
+              <div class="author-info">
+                <div class="author-name">Mike Rodriguez</div>
+                <div class="author-role">Business Major</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" data-delay="300">
+            <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 9V7a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2"></path>
+              <path d="M15 15V13a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2"></path>
+            </svg>
+            <p class="testimonial-text">
+              "Healthy options are great for maintaining my diet. Fast delivery between classes is perfect!"
+            </p>
+            <div class="rating" aria-label="5 star rating">★★★★★</div>
+            <div class="testimonial-author">
+              <div class="author-avatar">ET</div>
+              <div class="author-info">
+                <div class="author-name">Emma Thompson</div>
+                <div class="author-role">Pre‑Med Student</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="track"></div>
+        <div id="help"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3 class="footer-logo">UCampus</h3>
+          <p class="footer-description">
+            Your favorite campus food delivery service. Fast, fresh, and always delicious meals delivered right to your dorm.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="m16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-section-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#restaurants" class="footer-link">Restaurants</a></li>
+            <li><a href="#menu" class="footer-link">Menu</a></li>
+            <li><a href="#track" class="footer-link">Track Order</a></li>
+            <li><a href="#help" class="footer-link">Help</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-section-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">FAQ</a></li>
+            <li><a href="#" class="footer-link">Contact Us</a></li>
+            <li><a href="#" class="footer-link">Terms</a></li>
+            <li><a href="#" class="footer-link">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2024 UCampus. All rights reserved.</p>
+        <div class="footer-contact">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>support@ucampus.com</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
